@@ -1,0 +1,71 @@
+extends: default-with-font-fallbacks
+
+page:
+  size: A4
+  margin: [25mm, 10mm, 15mm, 20mm]
+
+base:
+  font-color: #000000
+  font-size: 12
+  line-height: 1.5
+  align: justify
+
+title:
+  font-color: #000000
+  font-size: 18
+  font-style: bold
+  align: center
+  margin-top: 0
+  margin-bottom: 6
+
+heading:
+  font-color: #000000
+  font-style: bold
+  h1-font-size: 16
+  h2-font-size: 14
+  h3-font-size: 12
+  margin-top: 14
+  margin-bottom: 8
+
+table:
+  border-color: #000000
+  border-width: 0.5
+  head:
+    font-style: bold
+    font-color: #000000
+    background-color: #FFFFFF
+    border-bottom-width: 0.75
+  body:
+    stripe-background-color: #FFFFFF
+
+codespan:
+  font-color: #000000
+  background-color: #F5F5F5
+
+code:
+  border-color: #000000
+  border-width: 0.5
+  background-color: #FAFAFA
+  font-size: 9.5
+
+header:
+  height: 22mm
+  recto:
+    center:
+      content: "{page-number} +\n{doc-code}"
+      font-size: 10
+      font-color: #000000
+  verso:
+    center:
+      content: "{page-number} +\n{doc-code}"
+      font-size: 10
+      font-color: #000000
+
+footer:
+  height: 10mm
+  recto:
+    center:
+      content: ''
+  verso:
+    center:
+      content: ''

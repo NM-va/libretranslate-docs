@@ -1,27 +1,27 @@
-
 :product-name: LibreTranslate API
 :product-version: 1.9.6
 :doc-code: АБВГ.00001-01 33 01
-:doctype: book
 :encoding: utf-8
 :lang: ru
-:toc: left
+:toc: macro
 :toc-title: Содержание
 :toclevels: 3
 :sectnums:
 :sectnumlevels: 3
-:source-highlighter: highlight.js
+:source-highlighter: rouge
 :icons: font
 
-= Руководство программиста:
+= Руководство программиста
 
-[discrete]
+[discrete.text-center]
 == Модуль машинного перевода {product-name}
 
+[.text-center]
+[.big]*{doc-code}*
 
-[.big]*Обозначение документа: [.big]#{doc-code}#* +
+toc::[]
 
-
+<<<
 
 include::sections/01_purpose.adoc[]
 
