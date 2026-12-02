@@ -1,47 +1,82 @@
 ---
 sidebar_position: 1
+sidebar_label: Быстрый старт
 ---
 
-# Tutorial Intro
+# Быстрый старт (Quickstart)
 
-Let's discover **Docusaurus in less than 5 minutes**.
+**LibreTranslate API** - это REST API с открытым исходным кодом для машинного перевода текстов и файлов, который можно развернуть локально на собственном сервере без передачи данных в облачные сервисы.
 
-## Getting Started
+В этом разделе приведена пошаговая инструкция по подключению к API и выполнению первого запроса.
 
-Get started by **creating a new site**.
+---
 
-Or **try Docusaurus immediately** with **[docusaurus.new](https://docusaurus.new)**.
+## 1. Базовый URL и аутентификация
 
-### What you'll need
+* **Локальный сервер по умолчанию:** `http://localhost:5000`
+* **Формат данных:** `application/json` (для перевода файлов используется `multipart/form-data`)
 
-- [Node.js](https://nodejs.org/en/download/) version 20.0 or above:
-  - When installing Node.js, you are recommended to check all checkboxes related to dependencies.
+:::info API-ключ
+Если сервер LibreTranslate запущен без флага `--api-keys` (в локальном режиме по умолчанию), передавать параметр `api_key` в запросах **не требуется**. На публичных или защищённых серверах ключ передаётся в теле запроса (`api_key`).
+:::
 
-## Generate a new site
+---
 
-Generate a new Docusaurus site using the **classic template**.
+## 2. Проверка доступности сервера
 
-The classic template will automatically be added to your project after you run the command:
-
-```bash
-npm init docusaurus@latest my-website classic
-```
-
-You can type this command into Command Prompt, Powershell, Terminal, or any other integrated terminal of your code editor.
-
-The command also installs all necessary dependencies you need to run Docusaurus.
-
-## Start your site
-
-Run the development server:
+Перед отправкой текстов убедитесь, что сервис запущен и готов принимать запросы, выполнив `GET`-запрос к эндпоинту `/health`:
 
 ```bash
-cd my-website
-npm run start
+curl -X GET "http://localhost:5000/health"
 ```
 
-The `cd` command changes the directory you're working with. In order to work with your newly created Docusaurus site, you'll need to navigate the terminal there.
+**Ожидаемый ответ (`200 OK`):**
 
-The `npm run start` command builds your website locally and serves it through a development server, ready for you to view at http://localhost:3000/.
+```json
+{
+  "status": "ok"
+}
+```
 
-Open `docs/intro.md` (this page) and edit some lines: the site **reloads automatically** and displays your changes.
+---
+
+## 3. Первый запрос на перевод текста
+
+Чтобы перевести строку с английского (`en`) на русский (`ru`), отправьте `POST`-запрос на `/translate`:
+
+```bash
+curl -X POST "http://localhost:5000/translate" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "q": "Hello, world! Documentation as Code is awesome.",
+    "source": "en",
+    "target": "ru",
+    "format": "text"
+  }'
+```
+
+**Ожидаемый ответ (`200 OK`):**
+
+```json
+{
+  "translatedText": "Привет, мир! Документация как код - это круто."
+}
+```
+
+:::tip Автоопределение языка
+Если язык исходного текста заранее неизвестен, передайте `"source": "auto"`. Сервис сам распознает язык и добавит в ответ объект `detectedLanguage`, где `language` - код языка, а `confidence` - вероятность правильного определения языка в процентах (от 0 до 100):
+
+```json
+"detectedLanguage": {
+  "language": "en",
+  "confidence": 92.0
+}
+```
+:::
+
+---
+
+## 4. Что изучить дальше
+
+* **[Справочник API](/docs/api/libretranslate-api)** - интерактивное описание всех эндпоинтов, параметров запросов, схем ответов и кодов ошибок.
+* **Руководство программиста** (в папке `gost-docs/` репозитория) - технический документ, структурированный по ГОСТ 19.504-79, который содержит описание характеристик программы, правил обращения к ней, форматов данных и сообщений об ошибках.

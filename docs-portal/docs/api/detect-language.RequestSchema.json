@@ -1,0 +1,1 @@
+{"title":"Body","body":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["q"],"properties":{"q":{"type":"string","example":"你好，世界！","description":"Текст для определения языка."},"api_key":{"type":"string","example":"550e8400-e29b-41d4-a716-446655440000","description":"Ключ доступа к API."}},"title":"DetectRequest"}}}}}
