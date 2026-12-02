@@ -11,10 +11,13 @@ servers:
 
 tags:
   - name: Translation
+    x-displayName: Перевод
     description: Операции перевода текста и документов
   - name: Languages
+    x-displayName: Языки
     description: Справочная информация и определение языка
   - name: System
+    x-displayName: Система
     description: Системные методы и проверка работоспособности
 
 paths:
@@ -147,8 +150,8 @@ paths:
     get:
       tags:
         - System
-      summary: Проверить работоспособность сервиса (Healthcheck)
-      description: Используется системами мониторинга и оркестрации (Docker, Kubernetes) для проверки готовности API к приёму запросов.
+      summary: Проверить работоспособность сервиса
+      description: Используется системами мониторинга и оркестрации (Docker, Kubernetes) для проверки готовности API к приёму запросов (Healthcheck).
       operationId: checkHealth
       responses:
         '200':
